@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .page {
+            min-height: 100vh;
+            width: 100%;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.6);
+            animation: float 8s infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart.left {
+            left: 5%;
+        }
+
+        .heart.right {
+            right: 5%;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .page > *:not(.heart) {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Page 1 - Initial Question */
+        #page1 {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+        }
+
+        .main-heart {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 48px;
+            color: #8B0000;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .valentine-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 64px;
+            color: #FF1493;
+            margin-bottom: 20px;
+        }
+
+        .choose-wisely {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border: 3px solid #FF1493;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-yes, .btn-no {
+            background: #FF69B4;
+            color: #000;
+        }
+
+        .btn-yes:hover, .btn-no:hover {
+            background: #fff;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .btn-yes:active, .btn-no:active {
+            background: #fff;
+            color: #000;
+        }
+
+        .hint {
+            font-size: 14px;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Page 2 - Thank You */
+        #page2 {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+        }
+
+        .celebration {
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+
+        .happy-heart {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .celebration h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 42px;
+            color: #FF1493;
+            margin-bottom: 20px;
+        }
+
+        .celebration p {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .gift-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: #8B0000;
+            margin: 20px 0;
+        }
+
+        .btn-gift {
+            background: #FF69B4;
+            color: #000;
+            padding: 15px 40px;
+            font-size: 18px;
+            border: 3px solid #FF1493;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gift:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Page 3 - Gift Selection */
+        #page3 {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+        }
+
+        .gifts-container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .gifts-container h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 36px;
+            color: #8B0000;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .gifts-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+            border: 4px solid #FF1493;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 6px;
+            background: #fff;
+            transform: translate(-50%, -50%);
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 100%;
+            background: #fff;
+            transform: translate(-50%, -50%);
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            z-index: 1;
+        }
+
+        .gift-label {
+            position: absolute;
+            bottom: 20px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+        }
+
+        /* Page 4 - Gift 1 (Letter & Bouquet) */
+        #page4 {
+            background-color: #fce4ec;
+            padding: 40px 20px;
+        }
+
+        /* Animations Definition */
+        @keyframes zoomIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatNote {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .letter-container {
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid #ff80ab;
+            border-radius: 30px;
+            background-color: #fff;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Center Bouquet Animation */
+        .bouquet {
+            font-size: 100px;
+            z-index: 2;
+            animation: zoomIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            width: 200px;
+            height: 200px;
+            position: relative;
+        }
+
+        .bouquet img, .bouquet svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Note Style */
+        .note {
+            position: absolute;
+            background-color: #fff;
+            padding: 12px 18px;
+            border-radius: 15px;
+            border: 1px solid #ff80ab;
+            font-size: 14px;
+            color: #d81b60;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.08);
+            max-width: 160px;
+            opacity: 0;
+            animation: slideIn 0.8s ease-out forwards;
+        }
+
+        /* Boxes ki Positioning aur Animation Delay */
+        .note-tl { 
+            top: 40px; 
+            left: 20px; 
+            animation-delay: 1s; 
+        }
+        
+        .note-tr { 
+            top: 40px; 
+            right: 20px; 
+            animation-delay: 1.5s; 
+        }
+        
+        .note-bl { 
+            bottom: 60px; 
+            left: 20px; 
+            animation-delay: 2s; 
+        }
+        
+        .note-br { 
+            bottom: 60px; 
+            right: 20px; 
+            animation-delay: 2.5s; 
+        }
+
+        /* Floating effect for notes after they appear */
+        .note:hover {
+            transform: scale(1.05);
+            transition: 0.3s;
+        }
+
+        .letter-content {
+            display: none;
+        }
+
+        .next-btn {
+            background: #FF69B4;
+            color: #000;
+            padding: 12px 30px;
+            font-size: 16px;
+            border: 3px solid #FF1493;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .next-btn:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Page 5 - Mailbox */
+        #page5 {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+        }
+
+        .mailbox-container {
+            text-align: center;
+        }
+
+        .mailbox {
+            width: 450px;
+            height: 550px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .mailbox-body {
+            width: 100%;
+            height: 400px;
+            background: #FF1493;
+            border-radius: 0 0 40px 40px;
+            position: absolute;
+            top: 50px;
+            border: 6px solid #C71585;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            z-index: 2;
+        }
+
+        .mailbox-top-back {
+            width: 100%;
+            height: 150px;
+            background: #FF1493;
+            border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+            position: absolute;
+            top: 0;
+            border: 6px solid #C71585;
+            border-bottom: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .mailbox-top-door {
+            width: 100%;
+            height: 150px;
+            background: #FF1493;
+            border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+            position: absolute;
+            top: 0;
+            border: 6px solid #C71585;
+            border-bottom: 3px solid #C71585;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transform-origin: top center;
+            transform: rotateX(-45deg);
+            z-index: 4;
+        }
+
+        .mailbox-label {
+            position: absolute;
+            top: 250px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 48px;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Pacifico', cursive;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .mail-opening {
+            position: absolute;
+            top: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 100px;
+            background: rgba(139, 0, 0, 0.3);
+            border-radius: 10px;
+            z-index: 3;
+            overflow: visible;
+        }
+
+        .envelope-animated {
+            width: 95%;
+            height: 180px;
+            background: linear-gradient(135deg, #fff 0%, #FFE4E1 100%);
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid #FF69B4;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            animation: letterSlideOut 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+
+        .envelope-animated:hover {
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        @keyframes letterSlideOut {
+            0%, 100% { 
+                bottom: -20px;
+            }
+            50% { 
+                bottom: 40px;
+            }
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 165px solid transparent;
+            border-right: 165px solid transparent;
+            border-bottom: 80px solid #FF69B4;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .envelope-photos-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .envelope-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid #FF69B4;
+            object-fit: cover;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .envelope-stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 35px;
+        }
+
+        .click-instruction {
+            margin-top: 40px;
+            font-size: 24px;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Page 6 - Love Letter */
+        #page6 {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+            padding: 40px 20px;
+        }
+
+        .love-letter {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .letter-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 30px;
+            border: 5px solid #FF69B4;
+        }
+
+        .love-letter p {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .letter-signature {
+            font-family: 'Pacifico', cursive;
+            font-size: 24px;
+            color: #FF1493;
+            margin-top: 30px;
+        }
+
+        /* Page 7 - Curiosity Message */
+        #page7 {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+        }
+
+        .curiosity-box {
+            max-width: 600px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .curiosity-box p {
+            font-size: 20px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn-madam {
+            background: #FF69B4;
+            color: #000;
+            padding: 15px 40px;
+            font-size: 18px;
+            border: 3px solid #FF1493;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-madam:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Page 8 - Gift 2 (Timeline) */
+        #page8 {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+            padding: 40px 20px;
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 40px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-photo {
+            width: 250px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid #FF69B4;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            font-size: 18px;
+            color: #FF1493;
+            margin-bottom: 10px;
+        }
+
+        .timeline-text {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .timeline-arrow {
+            font-size: 30px;
+            color: #FF69B4;
+        }
+
+        .btn-gift3 {
+            background: #FF69B4;
+            color: #000;
+            padding: 15px 40px;
+            font-size: 18px;
+            border: 3px solid #FF1493;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 30px auto;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gift3:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Page 9 - Gift 3 (Truck Animation) */
+        #page9 {
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffc9e3 50%, #ffe6f2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts for Page 9 */
+        #page9 .gift3-heart {
+            position: absolute;
+            bottom: -50px;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            animation: float-up-gift3 8s infinite;
+            opacity: 0.7;
+        }
+
+        #page9 .gift3-heart::before,
+        #page9 .gift3-heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+
+        #page9 .gift3-heart::before {
+            left: -10px;
+        }
+
+        #page9 .gift3-heart::after {
+            top: -10px;
+        }
+
+        @keyframes float-up-gift3 {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                bottom: 110vh;
+                opacity: 0;
+            }
+        }
+
+        /* Truck Container */
+        #page9 .truck-container {
+            position: absolute;
+            left: -600px;
+            top: 50%;
+            transform: translateY(-50%) scaleX(-1) scale(1.5);
+            transition: left 3s ease-out;
+        }
+
+        #page9 .truck-container.arrived {
+            left: 50%;
+            transform: translateY(-50%) translateX(-50%) scaleX(-1) scale(1.5);
+        }
+
+        #page9 .truck-container.popup {
+            animation: popup 0.5s ease-in-out infinite;
+        }
+
+        @keyframes popup {
+            0%, 100% {
+                transform: translateY(-50%) translateX(-50%) scaleX(-1) scale(1.5);
+            }
+            50% {
+                transform: translateY(-50%) translateX(-50%) scaleX(-1) scale(1.58);
+            }
+        }
+
+        /* Truck Body */
+        #page9 .truck {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        #page9 .truck:hover {
+            transform: scale(1.02);
+        }
+
+        /* Truck Cabin */
+        #page9 .cabin {
+            width: 80px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff69b4 0%, #ffb3d9 100%);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            border: 3px solid white;
+        }
+
+        #page9 .cabin::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            top: 5px;
+            left: 15px;
+            border-radius: 3px;
+        }
+
+        /* Truck Cargo */
+        #page9 .cargo {
+            width: 220px;
+            height: 80px;
+            background: white;
+            position: absolute;
+            left: 80px;
+            top: -20px;
+            border-radius: 5px;
+            border: 3px solid #ffb3d9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Bouquet on truck */
+        #page9 .bouquet-truck {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(-1);
+            font-size: 50px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* Text on truck */
+        #page9 .truck-text {
+            color: #ff1493;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            padding: 10px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+            transform: scaleX(-1);
+        }
+
+        /* Wheels */
+        #page9 .wheels {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 300px;
+        }
+
+        #page9 .wheel {
+            width: 35px;
+            height: 35px;
+            background: #333;
+            border-radius: 50%;
+            border: 5px solid #666;
+            position: absolute;
+        }
+
+        #page9 .wheel1 {
+            left: 30px;
+        }
+
+        #page9 .wheel2 {
+            left: 180px;
+        }
+
+        #page9 .wheel3 {
+            left: 250px;
+        }
+
+        /* Party Popper Hearts */
+        .popper-heart {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .popper-heart::before,
+        .popper-heart::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+
+        .popper-heart::before {
+            left: -15px;
+        }
+
+        .popper-heart::after {
+            top: -15px;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(45deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) rotate(225deg) scale(0.5);
+            }
+        }
+
+        /* Love Letter for Gift 3 */
+        #page9 .gift3-letter {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.5);
+            z-index: 1000;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.5s ease-out;
+        }
+
+        #page9 .gift3-letter.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        #page9 .gift3-letter h1 {
+            color: #ff1493;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            .valentine-text { font-size: 48px; }
+            .gifts-grid { flex-direction: column; align-items: center; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-photo { width: 100%; max-width: 300px; }
+            
+            .letter-content {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+            
+            .bouquet {
+                grid-column: 1;
+                grid-row: 3;
+            }
+            
+            .note-left-top {
+                grid-column: 1;
+                grid-row: 1;
+            }
+            
+            .note-right-top {
+                grid-column: 1;
+                grid-row: 2;
+            }
+            
+            .note-left-bottom {
+                grid-column: 1;
+                grid-row: 4;
+            }
+            
+            .note-right-bottom {
+                grid-column: 1;
+                grid-row: 5;
+            }
+
+            .truck-container {
+                transform: translateY(-50%) scaleX(-1) scale(1);
+            }
+
+            .truck-container.arrived {
+                transform: translateY(-50%) translateX(-50%) scaleX(-1) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Page 1: Will You Be My Valentine? -->
+    <div id="page1" class="page active">
+        <div class="main-heart">💗</div>
+        <h1>Will you be my</h1>
+        <div class="valentine-text">Valentine?</div>
+        <p class="choose-wisely">Choose wisely... 💕</p>
+        <div class="button-container">
+            <button class="btn-yes" onclick="handleYes()">Yes! 🎀</button>
+            <button class="btn-no" onclick="handleNo()">No 😊</button>
+        </div>
+        <p class="hint">Hint: The "No" button is a bit shy... 😏</p>
+    </div>
+
+    <!-- Page 2: Thank You & Happy Valentine's Day -->
+    <div id="page2" class="page">
+        <div class="celebration">
+            <div class="happy-heart">❤️</div>
+            <h2>Happy Valentine's Day!</h2>
+            <p>Thank you for choosing Yes, I'm happy that you are interested to be my Valentine</p>
+            <p class="gift-text">Some special gifts are waiting for you</p>
+            <button class="btn-gift" onclick="showPage(3)">Go here</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Choose Your Gift -->
+    <div id="page3" class="page">
+        <div class="gifts-container">
+            <h2>Thank you for coming, Here are the 3 gifts for you,<br>But you can choose only one.</h2>
+            <div class="gifts-grid">
+                <div class="gift-box" onclick="openGift(1)">
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-label">Gift 1</div>
+                </div>
+                <div class="gift-box" onclick="openGift(2)">
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-label">Gift 2</div>
+                </div>
+                <div class="gift-box" onclick="openGift(3)">
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-label">Gift 3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Gift 1 - Letter & Bouquet -->
+    <div id="page4" class="page">
+        <div class="letter-container">
+            <div class="bouquet">
+                <img src="preview (1).webp" alt="">
+                    <!-- Bouquet Wrapper - Paper wrapping -->
+                    <path d="M90,210 L210,210 L200,280 L100,280 Z" fill="#E8D5C4" stroke="#8B4513" stroke-width="3"/>
+                    <path d="M90,210 L105,225 L195,225 L210,210" fill="#F5DEB3" stroke="#8B4513" stroke-width="2"/>
+                    
+                    <!-- Ribbon Bow -->
+                    <ellipse cx="150" cy="220" rx="25" ry="15" fill="#DC143C"/>
+                    <ellipse cx="130" cy="220" rx="15" ry="20" fill="#DC143C"/>
+                    <ellipse cx="170" cy="220" rx="15" ry="20" fill="#DC143C"/>
+                    <circle cx="150" cy="220" r="8" fill="#8B0000"/>
+                    
+                    <!-- Roses - More detailed and bigger -->
+                    <!-- Center top rose -->
+                    <circle cx="150" cy="100" r="22" fill="#DC143C"/>
+                    <circle cx="150" cy="100" r="16" fill="#FF1493"/>
+                    <circle cx="150" cy="100" r="10" fill="#C71585"/>
+                    
+                    <!-- Left roses -->
+                    <circle cx="110" cy="120" r="22" fill="#DC143C"/>
+                    <circle cx="110" cy="120" r="16" fill="#FF1493"/>
+                    <circle cx="110" cy="120" r="10" fill="#C71585"/>
+                    
+                    <circle cx="120" cy="155" r="22" fill="#DC143C"/>
+                    <circle cx="120" cy="155" r="16" fill="#FF1493"/>
+                    <circle cx="120" cy="155" r="10" fill="#C71585"/>
+                    
+                    <!-- Right roses -->
+                    <circle cx="190" cy="120" r="22" fill="#DC143C"/>
+                    <circle cx="190" cy="120" r="16" fill="#FF1493"/>
+                    <circle cx="190" cy="120" r="10" fill="#C71585"/>
+                    
+                    <circle cx="180" cy="155" r="22" fill="#DC143C"/>
+                    <circle cx="180" cy="155" r="16" fill="#FF1493"/>
+                    <circle cx="180" cy="155" r="10" fill="#C71585"/>
+                    
+                    <!-- Bottom roses -->
+                    <circle cx="150" cy="175" r="22" fill="#DC143C"/>
+                    <circle cx="150" cy="175" r="16" fill="#FF1493"/>
+                    <circle cx="150" cy="175" r="10" fill="#C71585"/>
+                    
+                    <circle cx="135" cy="140" r="20" fill="#DC143C"/>
+                    <circle cx="135" cy="140" r="14" fill="#FF1493"/>
+                    <circle cx="135" cy="140" r="8" fill="#C71585"/>
+                    
+                    <circle cx="165" cy="140" r="20" fill="#DC143C"/>
+                    <circle cx="165" cy="140" r="14" fill="#FF1493"/>
+                    <circle cx="165" cy="140" r="8" fill="#C71585"/>
+                    
+                    <!-- Green Leaves -->
+                    <ellipse cx="80" cy="140" rx="12" ry="25" fill="#228B22" transform="rotate(-35 80 140)"/>
+                    <ellipse cx="220" cy="140" rx="12" ry="25" fill="#228B22" transform="rotate(35 220 140)"/>
+                    <ellipse cx="95" cy="175" rx="12" ry="25" fill="#228B22" transform="rotate(-25 95 175)"/>
+                    <ellipse cx="205" cy="175" rx="12" ry="25" fill="#228B22" transform="rotate(25 205 175)"/>
+                    <ellipse cx="110" cy="195" rx="10" ry="20" fill="#228B22" transform="rotate(-15 110 195)"/>
+                    <ellipse cx="190" cy="195" rx="10" ry="20" fill="#228B22" transform="rotate(15 190 195)"/>
+                </svg>
+            </div>
+
+            <div class="note note-tl">
+                💕 I will always love you no matter what
+            </div>
+
+            <div class="note note-tr">
+                💕 You will forever be my only option
+            </div>
+
+            <div class="note note-bl">
+                💕 You are the best part of my life
+            </div>
+
+            <div class="note note-br">
+                💕 I can't imagine a life without you in it
+            </div>
+        </div>
+        
+        <button class="next-btn" onclick="showPage(5)">Click here</button>
+    </div>
+
+    <!-- Page 5: Mailbox -->
+    <div id="page5" class="page">
+        <div class="mailbox-container">
+            <div class="mailbox">
+                <!-- Mailbox back part -->
+                <div class="mailbox-top-back"></div>
+                <div class="mailbox-body"></div>
+                
+                <!-- Mailbox open door (top lid) -->
+                <div class="mailbox-top-door"></div>
+                
+                <!-- Mailbox Label -->
+                <div class="mailbox-label">Mailbox</div>
+                
+                <!-- Mail opening where letter comes out -->
+                <div class="mail-opening">
+                    <div class="envelope-animated" onclick="openLetter()">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-stamp">💌</div>
+                    </div>
+                </div>
+            </div>
+            <p class="click-instruction">Click on the envelope to see your special letter! 💌</p>
+        </div>
+    </div>
+
+    <!-- Page 6: Love Letter -->
+    <div id="page6" class="page">
+        <div class="love-letter">
+            <img src="laiba.jpeg" alt="Your Photo" class="letter-photo">
+            <p>My Dearest Valentine,</p>
+            <p>I honestly never liked celebrating Valentine's Day nor did, I ever feel excited about it. But since you like it, I've started liking it too. As our old aged peeps said love can make a person do things they never imagined and since I love deeply it feels double intense for me.</p>
+            <p>Anyway, I just want to say that I love you ❤️ and thank you for coming into my life and filling it with light. I know we fight a lot and there are many misunderstandings between us. Many times it's my fault yet you forgive me as if I never made a mistake. Even after everything, you still talk to me with kindness and warmth and for that thank you so much.</p>
+            <p>You've no idea how much peace your presence brings into my life. Your smile feels like home, your voice has the power to calm every storm inside me. I may not always be perfect with words or actions but my heart has chosen you and it chooses you every single day.❤️</p>
+            <p>I promise to love you in all moods, in all seasons and in every version of us through laughter, silence, arguments and growth. With you love feels real, safe and endlessly beautiful.</p>
+            <p class="letter-signature">Forever Yours TAHA💕</p>
+            
+            <button class="next-btn" onclick="showPage(7)">Continue</button>
+        </div>
+    </div>
+
+    <!-- Page 7: Curiosity About Other Gifts -->
+    <div id="page7" class="page">
+        <div class="curiosity-box">
+            <p>I know you're probably curious about what's inside the other two gift boxes and obviously after this you're going to come and ask me what was in those two boxes. And if I don't tell you, there'll be drama. So to avoid the drama, click the button below 😄</p>
+            <button class="btn-madam" onclick="showPage(3)">Click here Madam</button>
+        </div>
+    </div>
+
+    <!-- Page 8: Gift 2 - Timeline with Photos -->
+    <div id="page8" class="page">
+        <div class="timeline-container">
+            <div class="timeline-item">
+                <img src="jhumke.jpeg" alt="Memory 1" class="timeline-photo">
+                <div class="timeline-arrow">→</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">October 07, 2024</div>
+                    <p class="timeline-text">The first time i gave you those earrings and my heart smiled like never before.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reverse">
+                <img src="WhatsApp Image 2026-02-08 at 12.24.14 PM.jpeg" alt="Memory 2" class="timeline-photo">
+                <div class="timeline-arrow">←</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">February 10, 2024</div>
+                    <p class="timeline-text">The day we first met and I knew my life was about to change forever. Your smile made everything brighter.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <img src="eid 4.jpeg" alt="Memory 3" class="timeline-photo">
+                <div class="timeline-arrow">→</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">April 1st, 2025</div>
+                    <p class="timeline-text">Our first Eid together, you wore pink and somehow the world felt softer and more beautiful.🌸✨.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reverse">
+                <img src="birthday.jpeg" alt="Memory 4" class="timeline-photo">
+                <div class="timeline-arrow">←</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">November 11, 2025</div>
+                    <p class="timeline-text">We celebrated your dream birthday decoration and seeing your smile made every effort worth it.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <img src="eyes.jpeg" alt="Memory 5" class="timeline-photo">
+                <div class="timeline-arrow">→</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">January 05, 2026</div>
+                    <p class="timeline-text">In your eyes, I found you my forever. 🖤</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reverse">
+                <img src="WhatsApp Image 2026-02-08 at 12.08.51 PM.jpeg" alt="Memory 6" class="timeline-photo">
+                <div class="timeline-arrow">←</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">December 26, 2025</div>
+                    <p class="timeline-text">Late night walks by the creek with you, where time slowed down and happiness felt endless.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <img src="cinema.jpeg" alt="Memory 7" class="timeline-photo">
+                <div class="timeline-arrow">→</div>
+                <div class="timeline-content">
+                    <div class="timeline-date">January 05, 2026</div>
+                    <p class="timeline-text">Movie night with you. When you hold me like this in your arms, and the world fades away leaving only us.</p>
+                </div>
+            </div>
+
+    
+
+            <button class="btn-gift3" onclick="showPage(3)">What? You must be feeling like seeing the 3rd gift, right? Come on then go ahead and take a look 😄</button>
+        </div>
+    </div>
+
+    <!-- Page 9: Gift 3 - Truck Animation -->
+    <div id="page9" class="page">
+        <!-- Floating Hearts Container for Gift 3 -->
+        <div id="gift3-hearts-container"></div>
+
+        <!-- Truck -->
+        <div class="truck-container" id="truckContainer">
+            <div class="truck" id="truck">
+                <div class="bouquet-truck">💐</div>
+                <div class="cabin"></div>
+                <div class="cargo">
+                    <div class="truck-text" id="truckText">Laiba jee ke liye gift aya aya 😊</div>
+                </div>
+                <div class="wheels">
+                    <div class="wheel wheel1"></div>
+                    <div class="wheel wheel2"></div>
+                    <div class="wheel wheel3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+        <!-- Love Letter -->
+        <div class="gift3-letter" id="gift3Letter">
+            <h1>Yeh lou bohot sari chocolates 🍫🍫🍫🍫🍫🍫<br>I Love You 💘💘💘💘💘💘💘💘💘💘💘</h1>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts on sides only
+        function createHearts() {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                // Skip page 9 as it has its own hearts
+                if (page.id === 'page9') return;
+                
+                // Left side hearts
+                for (let i = 0; i < 8; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart left';
+                    heart.innerHTML = Math.random() > 0.5 ? '💕' : '💗';
+                    heart.style.left = Math.random() * 15 + '%';
+                    heart.style.animationDelay = Math.random() * 8 + 's';
+                    heart.style.animationDuration = (8 + Math.random() * 4) + 's';
+                    page.appendChild(heart);
+                }
+                
+                // Right side hearts
+                for (let i = 0; i < 8; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart right';
+                    heart.innerHTML = Math.random() > 0.5 ? '💕' : '💗';
+                    heart.style.right = Math.random() * 15 + '%';
+                    heart.style.animationDelay = Math.random() * 8 + 's';
+                    heart.style.animationDuration = (8 + Math.random() * 4) + 's';
+                    page.appendChild(heart);
+                }
+            });
+        }
+
+        createHearts();
+
+        // Gift 3 floating hearts
+        function createGift3Heart() {
+            const heart = document.createElement('div');
+            heart.className = 'gift3-heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            
+            const hue = Math.random() * 60 + 300;
+            heart.style.background = `hsl(${hue}, 100%, 65%)`;
+            
+            document.getElementById('gift3-hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        // Gift 3 truck animation variables
+        let truckArrived = false;
+        let canClick = false;
+        let gift3HeartsInterval = null;
+
+        // Handle letter opening with animation
+        function openLetter() {
+            const envelope = document.querySelector('.envelope-animated');
+            envelope.style.animation = 'letterOpen 1s ease-out forwards';
+            
+            setTimeout(() => {
+                showPage(6);
+            }, 800);
+        }
+        
+        // CSS for letter opening animation - add to head
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes letterOpen {
+                0% {
+                    transform: translateX(-50%) scale(1) translateY(0);
+                    opacity: 1;
+                }
+                50% {
+                    transform: translateX(-50%) scale(1.2) translateY(-50px) rotateZ(10deg);
+                }
+                100% {
+                    transform: translateX(-50%) scale(1.5) translateY(-150px) rotateZ(0deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Show specific page
+        function showPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            // If showing Gift 3 page, start truck animation
+            if (pageNumber === 9) {
+                startGift3Animation();
+            } else {
+                // Stop Gift 3 animations if leaving page 9
+                stopGift3Animation();
+            }
+        }
+
+        // Start Gift 3 animations
+        function startGift3Animation() {
+            console.log('Starting Gift 3 animation...');
+            
+            const truckContainer = document.getElementById('truckContainer');
+            const truckText = document.getElementById('truckText');
+            const overlay = document.getElementById('overlay');
+            const gift3Letter = document.getElementById('gift3Letter');
+            
+            if (!truckContainer) {
+                console.error('Truck container not found!');
+                return;
+            }
+            
+            console.log('Found truck container, starting animation');
+            
+            // Reset everything
+            truckContainer.classList.remove('arrived', 'popup');
+            overlay.classList.remove('show');
+            gift3Letter.classList.remove('show');
+            canClick = false;
+            truckArrived = false;
+            truckText.textContent = 'Laiba jee ke liye gift aya aya 😊';
+            
+            // Start floating hearts
+            if (gift3HeartsInterval) {
+                clearInterval(gift3HeartsInterval);
+            }
+            gift3HeartsInterval = setInterval(createGift3Heart, 300);
+            
+            // Start truck animation
+            setTimeout(() => {
+                console.log('Moving truck to center');
+                truckContainer.classList.add('arrived');
+                
+                // After truck arrives
+                setTimeout(() => {
+                    console.log('Truck arrived, ready for click');
+                    truckArrived = true;
+                    truckText.textContent = 'Open me';
+                    truckContainer.classList.add('popup');
+                    canClick = true;
+                }, 3500); // 3s animation + 500ms
+            }, 500);
+        }
+
+        // Stop Gift 3 animations
+        function stopGift3Animation() {
+            if (gift3HeartsInterval) {
+                clearInterval(gift3HeartsInterval);
+                gift3HeartsInterval = null;
+            }
+            
+            // Clear existing hearts
+            const heartsContainer = document.getElementById('gift3-hearts-container');
+            if (heartsContainer) {
+                heartsContainer.innerHTML = '';
+            }
+        }
+
+        // Truck click handler
+        document.getElementById('truck').addEventListener('click', () => {
+            if (!canClick) return;
+            
+            canClick = false;
+            const truckContainer = document.getElementById('truckContainer');
+            truckContainer.classList.remove('popup');
+            
+            // Create party popper effect
+            createPartyPopper();
+            
+            // Show letter after explosion
+            setTimeout(() => {
+                document.getElementById('overlay').classList.add('show');
+                document.getElementById('gift3Letter').classList.add('show');
+            }, 800);
+        });
+
+        // Party popper hearts explosion
+        function createPartyPopper() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'popper-heart';
+                
+                const angle = (Math.PI * 2 * i) / 50;
+                const velocity = 200 + Math.random() * 200;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                
+                const hue = Math.random() * 60 + 300;
+                heart.style.background = `hsl(${hue}, 100%, 65%)`;
+                
+                const heartBefore = document.createElement('style');
+                heartBefore.textContent = `
+                    .popper-heart:nth-child(${i})::before,
+                    .popper-heart:nth-child(${i})::after {
+                        background: hsl(${hue}, 100%, 65%);
+                    }
+                `;
+                document.head.appendChild(heartBefore);
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.style.animation = `explode ${0.8 + Math.random() * 0.4}s ease-out forwards`;
+                }, 10);
+                
+                setTimeout(() => heart.remove(), 1500);
+            }
+        }
+
+        // Close letter on overlay click
+        document.getElementById('overlay').addEventListener('click', () => {
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('gift3Letter').classList.remove('show');
+        });
+
+        // Handle No button clicks
+        let noClickCount = 0;
+        function handleNo() {
+            const noBtn = document.querySelector('.btn-no');
+            noClickCount++;
+            
+            if (noClickCount === 1) {
+                noBtn.textContent = 'Are you sure?';
+            } else if (noClickCount === 2) {
+                noBtn.textContent = 'Think again 🥲🥲';
+            } else if (noClickCount === 3) {
+                noBtn.textContent = 'Please hit yes 😢';
+            } else {
+                noClickCount = 0;
+                noBtn.textContent = 'No 😊';
+            }
+        }
+
+        // Handle Yes button
+        function handleYes() {
+            showPage(2);
+        }
+
+        // Open specific gift
+        function openGift(giftNumber) {
+            if (giftNumber === 1) {
+                showPage(4);
+            } else if (giftNumber === 2) {
+                showPage(8);
+            } else if (giftNumber === 3) {
+                showPage(9);
+            }
+        }
+    </script>
+
+</body>
+</html>
